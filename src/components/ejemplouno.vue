@@ -1,18 +1,21 @@
 
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useP5 } from '../composables/useP5';
 import p5 from "p5"
 
 
 
+const incrementum = ref <number>(6);
+
 const { continents } = useP5((p:p5) => {
     let positionX = 0;
-    let incrementum: number ;
+    let prevIncrementum = incrementum.value;
+   
 
     p.setup = () => {
         positionX = 0;
-        incrementum = 6;
+      
         p.createCanvas(840, 680);
     };
 
@@ -21,17 +24,22 @@ const { continents } = useP5((p:p5) => {
         p.fill(200,0,0);
         p.noStroke();
         p.circle(positionX,240,150)
-        incrementum += 0.05;
-        positionX += incrementum;
+       
+        positionX += incrementum.value;
         if (positionX > p.width) {
             positionX = 0;
-            incrementum = 6;
+            incrementum.value = 6;
         }
 
         p.mousePressed = () => {
-            incrementum = 0;
+            if (p.mouseX < 0 || p.mouseX > 800 || p.mouseY < 0 || p.mouseY > 600) return;
 
-
+            if (incrementum.value === 0) {
+                incrementum.value = prevIncrementum;
+            } else {
+                prevIncrementum = incrementum.value;
+                incrementum.value = 0;
+            }
 
 
 
@@ -49,8 +57,13 @@ const { continents } = useP5((p:p5) => {
 </script>
 
 <template>
-    <div class="flex justify-center mt-6">
+    <div class="flex justify-center mt-6 ">
         <div ref="continents" class="w-fit"></div>
+    </div>
+    <div class="flex justify-center mt-10 items-center gap-4">
+        <label class="text-lg" for="velocidad">Velocidad: {{ incrementum }}
+        </label>
+        <input type="range" min="0" max="20" v-model.number="incrementum" class="w-72 h-3" />
     </div>
 
 </template>

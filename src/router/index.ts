@@ -3,6 +3,7 @@ import Dashboard from '../components/Dashboard.vue';
 
 export const links = [
   { path: '/ejemplo1', name: 'Ejemplo 1', component: () => import('../components/ejemplouno.vue') },
+  { path: '/plantilla base', name: 'Plantilla Base', component: () => import('../components/plantilla base.vue') },
   { path: '/ejemplo2', name: 'Ejemplo 2', component: () => import('../components/ejemplodos.vue') }
 ];
 
