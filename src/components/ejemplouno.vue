@@ -7,21 +7,40 @@ import p5 from "p5"
 
 
 const { continents } = useP5((p:p5) => {
+    let positionX = 0;
+    let incrementum: number ;
+
     p.setup = () => {
-        p.createCanvas(640, 480);
+        positionX = 0;
+        incrementum = 6;
+        p.createCanvas(840, 680);
     };
 
     p.draw = () => {
         p.background(255);
-        p.fill(0);
+        p.fill(200,0,0);
         p.noStroke();
-        p.circle(320,240,50)
-        
+        p.circle(positionX,240,150)
+        incrementum += 0.05;
+        positionX += incrementum;
+        if (positionX > p.width) {
+            positionX = 0;
+            incrementum = 6;
+        }
+
+        p.mousePressed = () => {
+            incrementum = 0;
+
+
+
+
+
+    };
     };
 });
  onMounted(() => {
     if (continents.value) {
-    continents.value.style.border = "solid 2px red"
+    continents.value.style.boxShadow = "2px 2px 10px rgba(0, 0, 0, 0.15)";
      }
 
 })
@@ -30,9 +49,9 @@ const { continents } = useP5((p:p5) => {
 </script>
 
 <template>
-    
-        <div ref="continents"></div>
-    
+    <div class="flex justify-center mt-6">
+        <div ref="continents" class="w-fit"></div>
+    </div>
 
 </template>
 

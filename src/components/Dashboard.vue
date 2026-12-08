@@ -26,12 +26,16 @@ import { links } from '../router';
         <div class="flex flex-1 flex-col min-h-0 border border-gray-200 bg-white pt-5 pb-4 overflow-y-auto">
         <ul class="space-y-2 pl-4 pb-2">
             <li v-for="item in links" :key="item.path">
-                <RouterLink :to="item.path">{{ item.name }}</RouterLink>
+                <RouterLink 
+                :to="item.path"
+                active-class="font-semibold text-blue-500">
+                {{ item.name }}
+                </RouterLink>
             </li>
         </ul>
         </div>
     </aside>
-    <div class="bg-gray-200 w-full pt-14 min-h-[calc(100vh-50px)] lg:w-[calc(100%_-_14rem)] relative overflow-y-auto lg:ml-56">
+    <div class="bg-gray-200 w-full pt-14 min-h-[calc(100vh-50px)] lg:w-[calc(100%-14rem)] relative overflow-y-auto lg:ml-56">
         
         <RouterView />
     </div>
