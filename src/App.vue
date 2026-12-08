@@ -1,8 +1,13 @@
 
 <script setup lang="ts">
+import { RouterView } from 'vue-router';
+
 
 </script>
 
+
 <template>
-  <h1 class="text-3xl font-bold">Hola mundo</h1>
+
+  <RouterView />
+
 </template>

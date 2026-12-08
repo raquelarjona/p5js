@@ -8,7 +8,7 @@ import { links } from '../router';
 
 <template>
     <nav class="bg-white border border-b border-gray-200 fixed z-30 w-full">
-        <div class="px-5 py-2"</div>
+        <div class="px-5 py-2"></div>
 
        
         <div class="flex justify-between items-center">
@@ -31,7 +31,7 @@ import { links } from '../router';
         </ul>
         </div>
     </aside>
-    <div class="bg-gray-200 w-full pt-14 min-h-[calc(100vh-50px)] relative overflow-y-auto lg:ml-56">
+    <div class="bg-gray-200 w-full pt-14 min-h-[calc(100vh-50px)] lg:w-[calc(100%_-_14rem)] relative overflow-y-auto lg:ml-56">
         
         <RouterView />
     </div>
