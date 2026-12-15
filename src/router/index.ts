@@ -5,7 +5,8 @@ export const links = [
   { path: '/ejemplo1', name: 'Ejemplo 1', component: () => import('../components/ejemplouno.vue') },
   { path: '/plantilla base', name: 'Plantilla Base', component: () => import('../components/plantilla base.vue') },
   { path: '/ejemplo2', name: 'Ejemplo 2', component: () => import('../components/ejemplodos.vue') },
-  { path: '/ejemplo3', name: 'Ejemplo 3', component: () => import('../components/ejemplotres.vue') }
+  { path: '/ejemplo3', name: 'Ejemplo 3', component: () => import('../components/ejemplotres.vue') },
+  { path: '/ejemplo4', name: 'Ejemplo 4', component: () => import('../components/ejemplocuatro.vue') }
 ];
 
 export const router = createRouter({
